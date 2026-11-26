@@ -1,49 +1,120 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BTCGuardiansHQ · Free, open-source bitcoin inheritance</title>
-<meta name="description" content="Free, open-source, non-custodial bitcoin inheritance prototype. Seed split into encrypted 3-of-5 shares offline on Tails. No custody, no KYC, no token.">
-<meta property="og:title" content="BTCGuardiansHQ · Free, open-source bitcoin inheritance">
-<meta property="og:description" content="Non-custodial bitcoin inheritance. No custody, no KYC, no token.">
+<meta name="description" content="Free, open-source, non-custodial bitcoin inheritance prototype. Your seed stays offline, split into encrypted 3-of-5 shares. No custodian, no KYC, no token. Unaudited: test with fake data only.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BTCGuardiansHQ · Your bitcoin shouldn't die with you">
+<meta property="og:description" content="Free, open-source bitcoin inheritance prototype. No custodian, no KYC, no token. Unaudited. Signet testing only.">
 <meta property="og:url" content="https://btcguardianshq.info">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@marcswrth">
 <meta name="theme-color" content="#0b0b0d">
+<meta name="color-scheme" content="dark">
 <style>
-:root{--bg:#0b0b0d;--card:#141418;--line:#26262c;--tx:#e8e8ea;--mut:#a0a0aa;--or:#f7931a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--or)}a:focus-visible,.btn:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+:root{--bg:#0b0b0d;--card:#141418;--line:#26262c;--tx:#e8e8ea;--mut:#a0a0aa;--or:#f7931a;--grn:#4ade80}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--or)}
+a:focus-visible,.btn:focus-visible,summary:focus-visible,.tw:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--or);color:#111;padding:8px 14px;border-radius:8px;z-index:10;font-weight:600}
+.skip:focus{left:8px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,11,13,.92);backdrop-filter:blur(6px);z-index:5}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
 .logo{font-weight:700;color:var(--tx);text-decoration:none}.logo span{color:var(--or)}
 nav a{color:var(--mut);text-decoration:none;margin-left:18px;font-size:.95rem}nav a:hover{color:var(--tx)}
 @media(max-width:700px){nav a.opt{display:none}}
-.hero{padding:80px 0 56px}.badge{display:inline-block;border:1px solid var(--or);color:var(--or);border-radius:99px;padding:2px 12px;font-size:.8rem}
-h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:16px 0}h2{font-size:1.7rem;margin:0 0 8px}h3{margin:0 0 6px;font-size:1.1rem}
-.lead{color:var(--mut);font-size:1.15rem;max-width:640px}
+section[id]{scroll-margin-top:70px}
+.hero{padding-top:72px;padding-bottom:56px;display:grid;gap:36px;grid-template-columns:1.25fr .75fr;align-items:center}
+.hero-bg{background:radial-gradient(ellipse 60% 70% at 85% 0%,rgba(247,147,26,.13),transparent 70%)}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:48px;padding-bottom:40px}.shares{max-width:340px}}
+.badge{display:inline-block;border:1px solid var(--or);color:var(--or);border-radius:99px;padding:2px 12px;font-size:.8rem}
+h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.12;margin:16px 0}h1 em{font-style:normal;color:var(--or)}
+h2{font-size:1.7rem;line-height:1.25;margin:0 0 8px}h3{margin:0 0 6px;font-size:1.1rem}
+.lead{color:var(--mut);font-size:1.15rem;max-width:640px;margin:0 0 6px}
+.lead strong{color:var(--tx)}
 .btn{display:inline-block;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:600;margin:8px 10px 0 0}
-.pri{background:var(--or);color:#111}.sec{border:1px solid var(--line);color:var(--tx)}
+a.btn.pri,a.btn.pri:link,a.btn.pri:visited,a.btn.pri:active{background:var(--or);color:#111}
+a.btn.pri:hover{background:#ffa946;color:#111}
+a.btn.sec,a.btn.sec:link,a.btn.sec:visited{border:1px solid #3a3a42;color:var(--tx);background:transparent}
+a.btn.sec:hover{border-color:var(--or)}
+.hero-note{color:var(--mut);font-size:.9rem;margin:16px 0 0}
+.hero-note b{color:var(--or);font-weight:600}
+.shares{margin:0;justify-self:center;width:100%;max-width:360px}
+.shares svg{width:100%;height:auto;display:block}
+.shares figcaption{color:var(--mut);font-size:.88rem;text-align:center;margin-top:8px}
+.facts{list-style:none;margin:0;padding:18px 0;display:flex;flex-wrap:wrap;gap:8px 26px;border-top:1px solid var(--line);color:var(--mut);font-size:.92rem}
+.facts li:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--or);margin-right:9px;vertical-align:middle}
 section{padding:56px 0;border-top:1px solid var(--line)}.sub{color:var(--mut);margin:0 0 28px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}.card p{color:var(--mut);margin:0}
+.card p+p{margin-top:10px}
 .n{color:var(--or);font-weight:700;font-size:.85rem}
-ul.ok,ul.no{padding-left:0;list-style:none;margin:0}ul.ok li:before{content:"✓ ";color:#4ade80}ul.no li:before{content:"○ ";color:var(--mut)}
+ul.ok,ul.no{padding-left:0;list-style:none;margin:0}ul.ok li,ul.no li{padding-left:1.5em;text-indent:-1.5em;margin-bottom:6px}
+ul.ok li:before{content:"✓ ";color:var(--grn)}ul.no li:before{content:"○ ";color:var(--mut)}
+ul.stop li:before{content:"✕ ";color:var(--or)}
+ul.ok li,ul.no li{color:var(--tx)}
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:720px;font-size:.92rem}
 caption{text-align:left;color:var(--mut);padding-bottom:10px}th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
 thead th{color:var(--mut);font-weight:600}tr.me{background:rgba(247,147,26,.08)}tr.me th{color:var(--or)}
 .note{color:var(--mut);font-size:.9rem}.warn{border-left:3px solid var(--or);padding:12px 16px;background:var(--card);border-radius:8px}
+.tx{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;word-break:break-all;color:var(--tx)}
+.win{border-color:rgba(74,222,128,.45)}.win h3:before{content:"✓ ";color:var(--grn)}
+.story{max-width:720px}.story p{color:var(--tx);margin:0 0 14px;font-size:1.05rem}.story p.sig{color:var(--mut);margin:0;font-size:.95rem}
+.road{list-style:none;margin:0;padding:0;counter-reset:r;display:grid;gap:12px}
+.road li{counter-increment:r;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px 16px 62px;position:relative}
+.road li:before{content:counter(r);position:absolute;left:18px;top:14px;width:30px;height:30px;border-radius:50%;border:1px solid var(--or);color:var(--or);font-weight:700;text-align:center;line-height:28px}
+.road li b{color:var(--tx)}.road li span{color:var(--mut);display:block}
+.road li.last{border-style:dashed}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--or);font-size:1.3rem;line-height:1}
+details[open] summary:after{content:"–"}
+details .a{padding:0 20px 18px;color:var(--mut)}details .a p{margin:0 0 10px}details .a p:last-child{margin:0}
+.cta{background:linear-gradient(135deg,rgba(247,147,26,.14),rgba(247,147,26,.03));border:1px solid rgba(247,147,26,.5);border-radius:18px;padding:32px 28px;margin-bottom:24px}
+.cta h3{font-size:1.5rem;margin:0 0 10px}.cta p{color:var(--tx);margin:0 0 6px;max-width:680px}
+.cta .btn{margin-top:16px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em}
 footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-size:.9rem}
-.tx{font-family:ui-monospace,monospace;font-size:.8rem;word-break:break-all;color:var(--tx)}.win{border-color:rgba(74,222,128,.45)}.win h3:before{content:"✓ ";color:#4ade80}
 </style></head><body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="logo" href="#">BTC<span>Guardians</span>HQ</a>
 <nav aria-label="Main"><a href="#how">How it works</a><a class="opt" href="#status">Status</a><a class="opt" href="#wins">Milestones</a><a class="opt" href="#compare">Compare</a><a class="opt" href="#credits">Credits</a><a href="https://github.com/Ashworth78/btcguardianshq">GitHub</a></nav></div></header>
-<main>
-<div class="wrap hero">
+<main id="main">
+
+<div class="hero-bg"><div class="wrap hero">
+<div>
 <span class="badge">Unaudited prototype · volunteer review open</span>
-<h1>Pass your bitcoin on.<br>Not lose it.</h1>
-<p class="lead">Free, open-source tools to help your family inherit your bitcoin. No custodian, no KYC, no token. Your seed stays offline, split into encrypted shares only your heirs can put back together.</p>
+<h1>Your bitcoin shouldn't <em>die with you.</em></h1>
+<p class="lead">Bitcoin has no "forgot password" button. If the one person who holds the keys dies and nobody can reach them, the coins are gone for good.</p>
+<p class="lead"><strong>BTCGuardiansHQ is a free, open-source prototype that tackles this.</strong> Your seed stays offline, split into encrypted shares your heirs can put back together. No custodian. No KYC. No token. Nothing to trust, because you can check everything yourself.</p>
 <a class="btn pri" href="https://github.com/Ashworth78/btcguardianshq/issues/3">Help review the code</a><a class="btn sec" href="https://github.com/Ashworth78/btcguardianshq">View on GitHub</a>
+<p class="hero-note"><b>Not for real funds yet.</b> Test with fake data only.</p>
 </div>
+<figure class="shares">
+<svg viewBox="0 0 320 150" role="img" aria-labelledby="sh-t sh-d"><title id="sh-t">Five shares, any three rebuild the seed</title><desc id="sh-d">Five boxes in a row. Three are orange, two are grey.</desc>
+<g stroke-width="2"><rect x="8" y="30" width="52" height="64" rx="10" fill="#f7931a" stroke="#f7931a"/><rect x="72" y="30" width="52" height="64" rx="10" fill="#141418" stroke="#3a3a42"/><rect x="136" y="30" width="52" height="64" rx="10" fill="#f7931a" stroke="#f7931a"/><rect x="200" y="30" width="52" height="64" rx="10" fill="#141418" stroke="#3a3a42"/><rect x="264" y="30" width="52" height="64" rx="10" fill="#f7931a" stroke="#f7931a"/></g>
+<g font-family="system-ui,sans-serif" font-size="22" font-weight="700" text-anchor="middle"><text x="34" y="70" fill="#111">1</text><text x="98" y="70" fill="#a0a0aa">2</text><text x="162" y="70" fill="#111">3</text><text x="226" y="70" fill="#a0a0aa">4</text><text x="290" y="70" fill="#111">5</text></g>
+<text x="160" y="132" fill="#e8e8ea" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">Any 3 of 5 shares rebuild the seed</text></svg>
+<figcaption>One or two shares alone reveal nothing.</figcaption>
+</figure>
+</div></div>
+
+<div class="wrap"><ul class="facts" aria-label="At a glance">
+<li>3-of-5 Shamir shares</li><li>AES-256-GCM + Argon2id</li><li>Runs offline on Tails</li><li>MIT licence</li><li>Public code, open to review</li>
+</ul></div>
+
+<section id="why"><div class="wrap"><h2>Why this exists</h2><p class="sub">From the person building it.</p>
+<div class="story">
+<p>I'm Marc, a dad from the UK. I spent 25 years in construction, and I've run my own Bitcoin node for years.</p>
+<p>The thing that kept bothering me was simple. If something happened to me, could my family get to my bitcoin? Most answers were a drawer with a seed in it, or a company holding the keys. I didn't like either.</p>
+<p>So I'm building a third way, in the open: keep the keys offline, split them up, and give heirs a plain-English runbook. I'm one person, not a security firm. That's why the code is public and why I'm asking for review before anyone relies on it.</p>
+<p class="sig">Marc Ashworth · <a href="https://x.com/marcswrth">@marcswrth</a></p>
+</div></div></section>
 
 <section id="how"><div class="wrap"><h2>How it works</h2><p class="sub">Four steps, all offline where it matters.</p>
 <div class="grid">
@@ -51,47 +122,76 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-siz
 <div class="card"><div class="n">02</div><h3>Store 5 shares apart</h3><p>Keep the shares in different places or with different trusted people. One or two shares alone reveal nothing.</p></div>
 <div class="card"><div class="n">03</div><h3>Heirs recover with 3</h3><p>Any 3 shares plus the passphrase rebuild the seed, offline on Tails, following the plain-English heir runbook.</p></div>
 <div class="card"><div class="n">04</div><h3>Restore to a hardware wallet</h3><p>The recovered seed goes onto a new hardware wallet, and the funds are moved under the heir's own control.</p></div>
-</div></div></section>
+</div>
+<p class="note" style="margin-top:20px">That is the core tool: encrypted Shamir shares, created and recovered offline. Separately, vault.js has a miniscript heir path proven on Signet only (the owner can spend at once, the heir after a short test delay). It is not ready for mainnet.</p>
+</div></section>
+
+<section id="who"><div class="wrap"><h2>Who it's for, and who it isn't (yet)</h2><p class="sub">Better you hear it from me now.</p>
+<div class="grid two">
+<div class="card"><h3>It's for you if you…</h3><ul class="ok"><li>run your own node, or want to</li><li>are happy on the command line and with Tails</li><li>want to test inheritance ideas with fake coins</li><li>can read code and want to help check it</li></ul></div>
+<div class="card"><h3>It's not for you yet if you…</h3><ul class="no stop"><li>want to protect real bitcoin today</li><li>need a finished, point-and-click product</li><li>want something that works on mainnet</li><li>need a tool that has been independently audited</li></ul></div>
+</div>
+<p class="warn" style="margin-top:20px"><strong>Not for real funds yet.</strong> vault.js is an unaudited prototype and refuses mainnet until it has had an outside review.</p>
+</div></section>
 
 <section id="status"><div class="wrap"><h2>Works now / Not yet</h2><p class="sub">Honest about where it is.</p>
 <div class="grid">
-<div class="card"><h3>Works now</h3><ul class="ok"><li>3-of-5 Shamir shares of a BIP39 seed</li><li>Argon2id + AES-256-GCM encryption</li><li>Fully offline use on Tails</li><li>Heir runbook in plain English</li><li>Timelocked heir recovery on signet: a vault.js seed as the Liana heir key, spent alone after the timelock (<a href="https://github.com/Ashworth78/btcguardianshq/blob/main/docs/miniscript-signet-test.md">test results</a>)</li><li>Own archival Bitcoin Core node (<a href="https://github.com/Ashworth78/btcguardianshq/blob/main/docs/Node-proofs.md">proofs</a>)</li><li>Private, LAN-only Mempool explorer</li></ul></div>
-<div class="card"><h3>Not yet</h3><ul class="no"><li>Multisig</li><li>Timelocks built into vault.js itself</li><li>PSBT signing built into vault.js</li><li>Miniscript inheritance on mainnet</li><li>Independent review completed</li></ul></div>
+<div class="card"><h3>Works now</h3><ul class="ok"><li>3-of-5 Shamir shares of a BIP39 seed</li><li>Argon2id + AES-256-GCM encryption</li><li>Fully offline use on Tails</li><li>Heir runbook in plain English</li><li>Timelocked heir recovery on signet: a vault.js seed as the Liana heir key, spent alone after the timelock (<a href="https://github.com/Ashworth78/btcguardianshq/blob/main/docs/miniscript-signet-test.md">test results</a>)</li><li>Miniscript heir path in vault.js on Signet: the owner can spend at once, or the heir after older(6). 6 blocks is test-only. (<a href="https://github.com/Ashworth78/btcguardianshq/blob/main/docs/miniscript-heir-path.md">write-up</a>)</li><li>Own archival Bitcoin Core node (<a href="https://github.com/Ashworth78/btcguardianshq/blob/main/docs/Node-proofs.md">proofs</a>)</li><li>Private, LAN-only Mempool explorer</li></ul></div>
+<div class="card"><h3>Not yet</h3><ul class="no"><li>Multisig</li><li>Miniscript inheritance on mainnet (vault.js refuses mainnet until an outside review)</li><li>Hardware-wallet signing of the miniscript path</li><li>Long after() locks (for example a 20-year delay)</li><li>Independent review completed</li></ul></div>
 </div>
 <p class="warn" style="margin-top:20px">vault.js is an unaudited prototype. Do not trust real funds to it yet. Test with fake data only.</p>
 </div></section>
 
+<section id="roadmap"><div class="wrap"><h2>What's next</h2><p class="sub">In order. I'm not promising dates.</p>
+<ol class="road">
+<li><b>Hardware-wallet signing of the miniscript path</b><span>Test it on Signet with a real device and fake coins.</span></li>
+<li><b>Long after() locks on Signet</b><span>The older() timelock tops out at about 15 months. A 20-year delay needs an absolute after() lock, and that is untested.</span></li>
+<li><b>Outside review</b><span>Independent eyes on vault.js. This is where you come in.</span></li>
+<li class="last"><b>Mainnet, only after review</b><span>Not before. If review says no, it stays a prototype.</span></li>
+</ol>
+</div></section>
+
 <section id="wins"><div class="wrap"><h2>Milestones</h2><p class="sub">Proven on signet test coins with no value. Each claim links to its evidence.</p>
 <div class="grid">
+<div class="card win"><h3>Miniscript heir path in vault.js</h3><p>26 Nov 2026. On Signet, vault.js signed a P2WSH miniscript vault offline from shares. The owner can spend at once, or the heir after 6 blocks (test-only). Owner spend passed. Heir before the delay was refused as expected. Heir after 6 blocks passed. Write-up: <a href="https://github.com/Ashworth78/btcguardianshq/blob/main/docs/miniscript-heir-path.md">miniscript-heir-path.md</a>. Credit: Liana (Wizardsardine) pioneered decaying-timelock miniscript.</p><p class="tx" style="margin-top:10px">6bd1e2cd837dffc7000a8d3f4d56ec44e738ec97b128c15d37366d95279a1f85</p><p class="tx">9c8fb9e36dc0f8543f70ae0a59696404119d66e64d0cf8eeb112bcecd7dfa544</p></div>
 <div class="card win"><h3>24-word heir key signs in Bitcoin Core</h3><p>6 Nov 2026. A 24-word heir seed made offline by vault.js was imported into Bitcoin Core with a split descriptor. Core signed the Liana recovery alone after the timelock and broadcast it. No single app needed.</p><p class="tx" style="margin-top:10px">6d0560d0a24bdde008bea957cccc885bfd53a53b0ab694081f610b57b3a6bcf3</p></div>
 <div class="card win"><h3>Heir spends alone after a timelock</h3><p>2 Nov 2026. A 12-word seed made offline by <code>vault.js create --words 12</code> was used as the heir key in a Liana inheritance wallet. After the 3-block timelock, the heir alone signed and broadcast the recovery.</p><p class="tx" style="margin-top:10px">3f066cece5a0a3dad0156625fdc3a70986a1102a06a84b993b3c4a13c0e42c7c</p></div>
 <div class="card win"><h3>First timelock recovery</h3><p>1 Nov 2026. The heir2 test key signed alone through the CSV recovery path in Liana on signet.</p><p class="tx" style="margin-top:10px">3114c3e5fa76f995be731e1d6e328296c37e6cc1607f1a6489e6f8deae38bcbe</p></div>
-<div class="card win"><h3>Tests from a contributor</h3><p>The first outside pull request added an offline fake-data test suite for vault.js. All 86 tests pass on Tails.</p></div>
-<div class="card win"><h3>Results written up</h3><p>The method, the dead ends and the lessons are in <a href="https://github.com/Ashworth78/btcguardianshq/blob/main/docs/miniscript-signet-test.md">miniscript-signet-test.md</a>.</p></div>
+<div class="card win"><h3>Tests from a contributor</h3><p>The first outside pull request added an offline fake-data test suite for vault.js.</p></div>
+<div class="card win"><h3>Results written up</h3><p>The early Liana Signet tests are in <a href="https://github.com/Ashworth78/btcguardianshq/blob/main/docs/miniscript-signet-test.md">miniscript-signet-test.md</a>. The vault.js miniscript heir path is in <a href="https://github.com/Ashworth78/btcguardianshq/blob/main/docs/miniscript-heir-path.md">miniscript-heir-path.md</a>.</p></div>
 </div>
 <p class="note" style="margin-top:16px">Signet only. This is a functional test, not an audit. Do not use real funds.</p>
 </div></section>
 
 <section id="compare"><div class="wrap"><h2>How it compares</h2><p class="sub">Great projects already exist. Here is where this one fits.</p>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on small screens"><table>
 <caption>How BTCGuardiansHQ compares (checked on each project's own site, Oct 2026)</caption>
 <thead><tr><th scope="col">Project</th><th scope="col">Custody</th><th scope="col">KYC</th><th scope="col">Inheritance approach</th><th scope="col">Cost</th><th scope="col">Status</th></tr></thead>
 <tbody>
-<tr class="me"><th scope="row">BTCGuardiansHQ</th><td>Non-custodial</td><td>None</td><td>Off-chain: seed split 3-of-5 (Shamir), Argon2id + AES-256-GCM, offline on Tails</td><td>Free, MIT open source</td><td>Unaudited prototype, volunteer review wanted</td></tr>
+<tr class="me"><th scope="row">BTCGuardiansHQ</th><td>Non-custodial</td><td>None</td><td>Off-chain: seed split 3-of-5 (Shamir), Argon2id + AES-256-GCM, offline on Tails. Miniscript heir path proven on Signet only, not mainnet.</td><td>Free, MIT open source</td><td>Unaudited prototype, volunteer review wanted</td></tr>
 <tr><th scope="row">Liana</th><td>Non-custodial</td><td>None stated</td><td>On-chain: multisig + timelock recovery path</td><td>Varies</td><td>Released wallet</td></tr>
 <tr><th scope="row">Nunchuk</th><td>Non-custodial</td><td>Zero KYC</td><td>On-chain: multisig with timelocks</td><td>Varies</td><td>Released platform</td></tr>
 <tr><th scope="row">Bitcoin Keeper</th><td>Non-custodial</td><td>No signups (desktop)</td><td>On-chain: multisig, wallet timelock, inheritance tools</td><td>Free desktop app, open source</td><td>Released wallet</td></tr>
 <tr><th scope="row">Casa</th><td>Non-custodial</td><td>Varies</td><td>Multisig with inheritance features</td><td>Varies</td><td>Commercial service</td></tr>
 <tr><th scope="row">Unchained</th><td>Collaborative multisig; also offers qualified custody</td><td>Varies</td><td>Multisig plus trust / legal setups</td><td>Varies</td><td>Commercial service</td></tr>
-</tbody></table>
-<p class="note">On-chain tools such as Liana, Nunchuk and Keeper enforce inheritance rules in Bitcoin itself. BTCGuardiansHQ does not do that yet: it protects the seed off-chain. Each approach has trade-offs; pick what fits you.</p></div></div></section>
+</tbody></table></div>
+<p class="note" style="margin-top:16px">On-chain tools such as Liana, Nunchuk and Keeper enforce inheritance rules in Bitcoin itself. BTCGuardiansHQ's main tool still protects the seed off-chain. A miniscript heir path (the same decaying-timelock idea as Liana) has been proven on Signet only; vault.js refuses mainnet until an outside review. Each approach has trade-offs; pick what fits you.</p>
+</div></section>
 
-<section id="why"><div class="wrap"><h2>Why it matters</h2>
-<p class="lead">A lot of bitcoin is lost because nobody planned for what happens next. Free, open, verifiable tools mean any family can plan an inheritance without handing their keys or identity to a company.</p></div></section>
+<section id="faq"><div class="wrap"><h2>Questions, answered straight</h2><p class="sub">Short answers. No spin.</p>
+<details><summary>Is it audited?</summary><div class="a"><p>No. vault.js is an unaudited prototype. Nobody independent has reviewed it yet. That is why review is the next big step.</p></div></details>
+<details><summary>Can I use real bitcoin with it?</summary><div class="a"><p>Not yet. Use fake data and test coins only. vault.js refuses mainnet until it has had an outside review.</p></div></details>
+<details><summary>Do I have to trust you or a company?</summary><div class="a"><p>No. There is no custodian, no sign-up, no KYC and no token. The code is public under the MIT licence. Read it, run it offline with fake data, and check the evidence. We don't ask for trust. We ask you to verify.</p></div></details>
+<details><summary>What if some shares get lost?</summary><div class="a"><p>With 3-of-5, you can lose up to two shares and still recover. Lose three and the seed is gone. You also need the passphrase, so keep that safe too.</p></div></details>
+<details><summary>Why Signet and not testnet?</summary><div class="a"><p>Signet blocks are signed by known signers, so they arrive steadily, about every 10 minutes like mainnet. Testnet block timing can swing from minutes to hours, which makes timelock tests unreliable. Signet coins are worthless, so mistakes cost nothing.</p><p>Signet doesn't prove everything works on mainnet. That needs more work and an outside review first.</p></div></details>
+<details><summary>How is this different from Liana?</summary><div class="a"><p>Liana is a full on-chain wallet that pioneered decaying-timelock miniscript. We owe it a lot. BTCGuardiansHQ's core is different: offline, encrypted Shamir shares for heirs. The Signet-only miniscript path in vault.js is inspired by Liana's idea. If you want a finished wallet today, look at <a href="https://wizardsardine.com/liana/">Liana</a>.</p></div></details>
+<details><summary>Why can't you promise a 20-year delay yet?</summary><div class="a"><p>The relative older() timelock tops out at about 15 months. A very long delay needs an absolute after() lock. I haven't tested that yet, so I won't claim it.</p></div></details>
+<details><summary>Does this site track me?</summary><div class="a"><p>No. This page is one file with no scripts, no analytics and no external fonts.</p></div></details>
+</div></section>
 
 <section id="credits"><div class="wrap"><h2>Credits</h2><p class="sub">BTCGuardiansHQ stands on the work of others. Thank you.</p>
 <div class="grid">
-<div class="card"><h3><a href="https://wizardsardine.com/liana/">Liana by Wizardsardine</a></h3><p>The open-source miniscript wallet behind every timelocked inheritance test here. Huge thanks to the Wizardsardine team 🙏</p></div>
+<div class="card"><h3><a href="https://wizardsardine.com/liana/">Liana by Wizardsardine</a></h3><p>Pioneered decaying-timelock miniscript wallets. Our early Signet tests used a vault.js seed as the Liana heir key, and the later vault.js miniscript path follows the same idea. Huge thanks to the Wizardsardine team 🙏</p></div>
 <div class="card"><h3><a href="https://sparrowwallet.com/">Sparrow Wallet</a></h3><p>Used to read and check heir keys and their fingerprints.</p></div>
 <div class="card"><h3><a href="https://mempool.space/">mempool.space</a></h3><p>The open-source explorer behind our private LAN explorer, and how we check our node's block hashes.</p></div>
 <div class="card"><h3><a href="https://bitcoincore.org/">Bitcoin Core</a></h3><p>Runs our own archival node.</p></div>
@@ -102,13 +202,20 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-siz
 <p class="note" style="margin-top:16px">These projects are credited for the tools we use. They do not endorse BTCGuardiansHQ.</p>
 </div></section>
 
-<section id="help"><div class="wrap"><h2>Get involved</h2><div class="grid">
-<div class="card"><h3>Review the code</h3><p>Independent volunteer review is wanted. Scope is in <a href="https://github.com/Ashworth78/btcguardianshq/blob/main/REVIEW.md">REVIEW.md</a>; start at <a href="https://github.com/Ashworth78/btcguardianshq/issues/3">issue #3</a>.</p></div>
-<div class="card"><h3>Report a security issue</h3><p>Please report privately. See <a href="https://github.com/Ashworth78/btcguardianshq/blob/main/SECURITY.md">SECURITY.md</a>.</p></div>
+<section id="involved"><div class="wrap"><h2>Get involved</h2><p class="sub">The most useful thing you can do is try to break it.</p>
+<div class="cta">
+<h3>Reviewers wanted</h3>
+<p>If you know crypto, Bitcoin scripts or secure code, please take a look at vault.js. Scope and threat model are in <a href="https://github.com/Ashworth78/btcguardianshq/blob/main/REVIEW.md">REVIEW.md</a>. Start at <a href="https://github.com/Ashworth78/btcguardianshq/issues/3">issue #3</a>.</p>
+<p>Use fake data only. Report anything serious privately, see <a href="https://github.com/Ashworth78/btcguardianshq/blob/main/SECURITY.md">SECURITY.md</a>. No bounty, just thanks and credit if you want it.</p>
+<a class="btn pri" href="https://github.com/Ashworth78/btcguardianshq/issues/3">Review vault.js</a><a class="btn sec" href="https://github.com/Ashworth78/btcguardianshq/blob/main/SECURITY.md">Report a security issue</a>
+</div>
+<div class="grid">
 <div class="card"><h3>Read the heir runbook</h3><p><a href="https://github.com/Ashworth78/btcguardianshq/blob/main/docs/heir-runbook.md">Step-by-step recovery</a> for non-technical heirs.</p></div>
 <div class="card"><h3>Spread the word</h3><p>Follow <a href="https://x.com/marcswrth">@marcswrth</a> for updates.</p><p style="margin-top:10px"><a href="https://x.com/intent/post?text=Free%2C%20open-source%20bitcoin%20inheritance.%20No%20custody%2C%20no%20KYC%2C%20no%20token.&amp;url=https%3A%2F%2Fbtcguardianshq.info" target="_blank" rel="noopener">Share on X ➜</a></p></div>
 <div class="card"><h3>Sponsor</h3><p>Keeps the work free. No perks, just thanks. <a href="https://github.com/sponsors/Ashworth78">GitHub Sponsors</a>, or send bitcoin to:<br><code style="word-break:break-all">1sXyCoMdHmPi2axsmXqLeNSkRi7RXkfPQ</code></p></div>
-</div></div></section>
+</div>
+</div></section>
+
 </main>
-<footer><div class="wrap">BTCGuardiansHQ · MIT licensed · No custody, no KYC, no token · <a href="https://github.com/Ashworth78/btcguardianshq">GitHub</a> · <a href="https://x.com/marcswrth">@marcswrth</a><br>We don't ask for trust. We ask you to verify.</div></footer>
+<footer><div class="wrap">BTCGuardiansHQ · MIT licensed · No custody, no KYC, no token · <a href="https://github.com/Ashworth78/btcguardianshq">GitHub</a> · <a href="https://x.com/marcswrth">@marcswrth</a><br>We don't ask for trust. We ask you to verify.<br><span style="font-size:.85rem">Page updated 26 Nov 2026. Unaudited prototype. Signet testing only.</span></div></footer>
 </body></html>
