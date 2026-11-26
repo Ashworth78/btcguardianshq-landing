@@ -14,9 +14,9 @@ Most Bitcoin inheritance solutions today depend on third parties. BTCGuardiansHQ
 - **Shamir’s Secret Sharing** — Split your seed into multiple shards so no single point of failure exists
 - **Fully Non-Custodial** — You stay in full control at all times
 - **Designed for Heirs** — Built for long-term recovery, not just short-term convenience
-- **Powered by a Genesis-Era Node** — Running continuously since 2009, providing independent, archival blockchain data
 
-## Current Status
+
+## Current Status- **Own archival Bitcoin Core node**: used to verify the chain independently.
 
 - Local version of the explorer is running
 - Early vault functionality (including `vault.js` with Shamir’s Secret Sharing) has been tested
