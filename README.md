@@ -1,40 +1,42 @@
-# BTCGuardiansHQ
+# BTCGuardiansHQ website
 
-**Secure, Non-Custodial Bitcoin Inheritance for Future Generations**
+This repo is the source of the one-page site at <https://btcguardianshq.info> (`index.html`: no scripts, no analytics, no external fonts).
 
-BTCGuardiansHQ builds free, open-source tools that let people pass Bitcoin to their heirs without relying on custodians, banks, or services that can fail or demand KYC.
+The code and docs live in the main repo: <https://github.com/Ashworth78/btcguardianshq>. If this site and that repo ever disagree, the repo is right. Please tell me.
 
-## Why This Matters
+## What BTCGuardiansHQ is
 
-Most Bitcoin inheritance solutions today depend on third parties. BTCGuardiansHQ takes a different approach — fully self-sovereign, air-gapped, and designed for long-term generational use.
+A free, open-source, non-custodial **prototype** that tries to help a family inherit bitcoin. No custodian, no KYC, no token.
 
-## Key Features
+> **Unaudited prototype. Not for real funds.**
+> `vault.js` has not been independently reviewed and is not production-ready. It refuses mainnet until it has had an outside review. Everything so far is tested on Signet or testnet, with fake data only.
 
-- **Air-Gapped Signing** — Create and sign transactions completely offline using PSBTs
-- **Shamir’s Secret Sharing** — Split your seed into multiple shards so no single point of failure exists
-- **Fully Non-Custodial** — You stay in full control at all times
-- **Designed for Heirs** — Built for long-term recovery, not just short-term convenience
+## Status
 
+**Works now (fake data and Signet only)**
 
-## Current Status- **Own archival Bitcoin Core node**: used to verify the chain independently.
+- 3-of-5 Shamir shares of a BIP39 seed, encrypted with Argon2id and AES-256-GCM, created and rebuilt offline on Tails
+- A plain-English heir runbook
+- A miniscript heir path on Signet (owner spends at once, heir after a short test delay)
+- PSBT inspect and signing from shares, on Signet and testnet only
+- A 2-of-3 multisig spend on Signet, signed offline by two test signers
 
-- Local version of the explorer is running
-- Early vault functionality (including `vault.js` with Shamir’s Secret Sharing) has been tested
-- Project is in active development
-- Not yet publicly available
+**Not yet**
 
-We are focused on building secure, usable tools before wider release.
+- Mainnet (waits for an outside review; if the review says no, it stays a prototype)
+- Multisig combined with the heir path
+- Hardware-wallet signing
+- Long `after()` locks, for example a 20-year delay
+- An independent review
 
-## Domains
+## Infrastructure
 
-- [btcguardianshq.com](https://btcguardianshq.com)
-- [btcguardianshq.info](https://btcguardianshq.info)
+I run my own archival Bitcoin Core node and a private, LAN-only Mempool explorer for my own checking. The explorer is not public. Node proofs are in the main repo (`docs/Node-proofs.md`).
 
-## Philosophy
+## Credits
 
-This is a real project being built with care.  
-No hype. No shortcuts. Built for sovereignty.
+Decaying-timelock miniscript wallets were pioneered by [Liana](https://wizardsardine.com/liana/) (Wizardsardine). [Sparrow Wallet](https://sparrowwallet.com/), [Bitcoin Core](https://bitcoincore.org/) and [Tails](https://tails.net/) are tools I use and respect. They do not endorse this project.
 
----
+## Licence
 
-*Powered by Bitcoin infrastructure since 2009*
+MIT. See `LICENSE`.
