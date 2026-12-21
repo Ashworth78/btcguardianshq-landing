@@ -1,6 +1,6 @@
 # BTCGuardiansHQ website
 
-This repo is the source of the one-page site at <https://btcguardianshq.info> (`index.html`: no scripts, no analytics, no external fonts).
+This repo is the source of the site at <https://btcguardianshq.info> (`index.html` and `verify-pack-001.html`: no scripts, no analytics, no external fonts).
 
 The code and docs live in the main repo: <https://github.com/Ashworth78/btcguardianshq>. If this site and that repo ever disagree, the repo is right. Please tell me.
 
@@ -18,6 +18,7 @@ A free, open-source, non-custodial **prototype** that tries to help a family inh
 - 3-of-5 Shamir shares of a BIP39 seed, encrypted with Argon2id and AES-256-GCM, created and rebuilt offline on Tails
 - A plain-English heir runbook
 - A miniscript heir path on Signet (owner spends at once, heir after a short test delay)
+- A repeat of that miniscript policy on Signet, 17 Dec 2026, built and signed with plain Bitcoin Core v32.1 descriptor wallets and software keys (owner spend confirmed, heir spend refused early, heir spend confirmed after 6 blocks)
 - PSBT inspect and signing from shares, on Signet and testnet only (the key is found from the PSBT's own BIP32 derivation info, with a 1,000-index fallback search)
 - A read-only offline key exposure check (`vault.js exposure`), using the levels of draft BIP-362 by duncan0k
 - An heir vault that holds the heir key as a hash (`pkh()`) and uses a fresh heir key index on every refresh (`vault.js heir-vault`), on regtest, Signet and testnet only
@@ -28,7 +29,7 @@ A free, open-source, non-custodial **prototype** that tries to help a family inh
 
 - Mainnet (waits for an outside review; if the review says no, it stays a prototype)
 - Multisig combined with the heir path
-- Hardware-wallet signing
+- Hardware-wallet signing of the miniscript path
 - Long `after()` locks, for example a 20-year delay
 - An independent review
 
